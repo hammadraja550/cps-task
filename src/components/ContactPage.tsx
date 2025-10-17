@@ -4,95 +4,135 @@ import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Label } from './ui/label';
 import { Textarea } from './ui/textarea';
-import { MapPin, Phone, Mail, Clock, MessageCircle, Send } from 'lucide-react';
+import {
+  MapPin,
+  Phone,
+  Mail,
+  Clock,
+  MessageCircle,
+  Send,
+  type LucideIcon,
+} from 'lucide-react';
 
 interface ContactPageProps {
-  onNavigate: (page: string) => void;
+  // If you plan to use this later, keep it.
+  // The leading underscore prevents "unused" lint errors for now.
+  onNavigate?: (page: string) => void;
 }
 
-export function ContactPage({ onNavigate }: ContactPageProps) {
-  const [formData, setFormData] = useState({
+type FormData = {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+};
+
+type ContactInfo = {
+  icon: LucideIcon;
+  title: string;
+  details: string[];
+  color: string; // Tailwind classes
+};
+
+type FAQ = {
+  question: string;
+  answer: string;
+};
+
+type SocialLink = {
+  name: string;
+  handle: string;
+};
+
+export function ContactPage({ onNavigate: _onNavigate }: ContactPageProps) {
+  const [formData, setFormData] = useState<FormData>({
     name: '',
     email: '',
     subject: '',
-    message: ''
+    message: '',
   });
 
-  const handleInputChange = (field: string, value: string) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
+  const handleInputChange = <K extends keyof FormData>(
+    field: K,
+    value: FormData[K]
+  ) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    // Replace with your actual submit logic / API call
+    // eslint-disable-next-line no-console
     console.log('Contact form submitted:', formData);
     alert('Message sent successfully! We will get back to you within 24 hours.');
     setFormData({ name: '', email: '', subject: '', message: '' });
   };
 
-  const contactInfo = [
+  const contactInfo: ContactInfo[] = [
     {
       icon: MapPin,
       title: 'Office Address',
       details: ['COP Simulation Pakistan HQ', 'Blue Area, Islamabad, Pakistan', 'Postal Code: 44000'],
-      color: 'bg-green-100 text-green-600'
+      color: 'bg-green-100 text-green-600',
     },
     {
       icon: Phone,
       title: 'Phone Numbers',
       details: ['+92 51 123 4567 (General)', '+92 51 SAFE (7233) (Safeguarding)', '+92 300 123 4567 (WhatsApp)'],
-      color: 'bg-blue-100 text-blue-600'
+      color: 'bg-blue-100 text-blue-600',
     },
     {
       icon: Mail,
       title: 'Email Addresses',
       details: ['info@copsimulation.pk', 'apply@copsimulation.pk', 'safeguarding@copsimulation.pk'],
-      color: 'bg-purple-100 text-purple-600'
+      color: 'bg-purple-100 text-purple-600',
     },
     {
       icon: Clock,
       title: 'Office Hours',
       details: ['Monday - Friday: 9:00 AM - 6:00 PM', 'Saturday: 10:00 AM - 2:00 PM', 'Sunday: Closed'],
-      color: 'bg-orange-100 text-orange-600'
-    }
+      color: 'bg-orange-100 text-orange-600',
+    },
   ];
 
-  const faqs = [
+  const faqs: FAQ[] = [
     {
       question: 'How can I apply to the program?',
-      answer: 'You can apply through our online application form. Visit the Apply page and select the appropriate category (Participant, Volunteer, or School Partner).'
+      answer:
+        'You can apply through our online application form. Visit the Apply page and select the appropriate category (Participant, Volunteer, or School Partner).',
     },
     {
       question: 'Is there a cost to participate?',
-      answer: 'No, participation in COP Simulation Pakistan is completely free for all participants. This includes all training materials, meals during sessions, and the finale event.'
+      answer:
+        'No, participation in COP Simulation Pakistan is completely free for all participants. This includes all training materials, meals during sessions, and the finale event.',
     },
     {
       question: 'What are the age requirements?',
-      answer: 'Participants must be between 12-18 years old. Volunteers and mentors can be 18 or older. All participants under 18 require parental consent.'
+      answer:
+        'Participants must be between 12-18 years old. Volunteers and mentors can be 18 or older. All participants under 18 require parental consent.',
     },
     {
-      question: 'Can I participate if I\'m not from one of the main chapter cities?',
-      answer: 'Yes! While we have physical chapters in 5 cities, we also offer virtual participation options for those in other areas of Pakistan.'
-    }
+      question: "Can I participate if I'm not from one of the main chapter cities?",
+      answer:
+        'Yes! While we have physical chapters in 5 cities, we also offer virtual participation options for those in other areas of Pakistan.',
+    },
   ];
 
-  const socialLinks = [
+  const socialLinks: SocialLink[] = [
     { name: 'Facebook', handle: '@COPSimulationPK' },
     { name: 'Instagram', handle: '@copsimulationpk' },
     { name: 'Twitter', handle: '@COPSimPK' },
     { name: 'LinkedIn', handle: 'COP Simulation Pakistan' },
-    { name: 'YouTube', handle: 'COP Simulation Pakistan' }
+    { name: 'YouTube', handle: 'COP Simulation Pakistan' },
   ];
 
   return (
     <div className="py-8">
-      {/* Hero Section */}
       <section className="py-16 bg-gradient-to-br from-green-50 to-blue-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">
-            Get in Touch
-          </h1>
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">Get in Touch</h1>
           <p className="text-xl text-gray-700 mb-6">
-            Have questions about COP Simulation Pakistan? Hammad We're here to help and would love to hear from you.
+            Have questions about COP Simulation Pakistan? We&apos;re here to help and would love to hear from you.
           </p>
           <div className="flex justify-center space-x-6 text-sm text-gray-600">
             <div className="flex items-center space-x-2">
@@ -107,24 +147,27 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
         </div>
       </section>
 
-      {/* Contact Information */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">Contact Information</h2>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {contactInfo.map((info, index) => {
+            {contactInfo.map((info) => {
               const Icon = info.icon;
               return (
-                <Card key={index} className="hover:shadow-md transition-shadow">
+                <Card key={info.title} className="hover:shadow-md transition-shadow">
                   <CardContent className="p-6 text-center">
-                    <div className={`w-16 h-16 rounded-full ${info.color} mx-auto mb-4 flex items-center justify-center`}>
+                    <div
+                      className={`w-16 h-16 rounded-full ${info.color} mx-auto mb-4 flex items-center justify-center`}
+                    >
                       <Icon className="w-8 h-8" />
                     </div>
                     <h3 className="text-lg font-semibold text-gray-900 mb-3">{info.title}</h3>
                     <div className="space-y-1">
-                      {info.details.map((detail, detailIndex) => (
-                        <p key={detailIndex} className="text-sm text-gray-600">{detail}</p>
+                      {info.details.map((detail) => (
+                        <p key={detail} className="text-sm text-gray-600">
+                          {detail}
+                        </p>
                       ))}
                     </div>
                   </CardContent>
@@ -142,10 +185,10 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
             <div>
               <h2 className="text-3xl font-bold text-gray-900 mb-6">Send us a Message</h2>
               <p className="text-lg text-gray-700 mb-8">
-                Whether you have questions about the program, need technical support, or want to explore 
-                partnership opportunities, we're here to help.
+                Whether you have questions about the program, need technical support, or want to explore partnership
+                opportunities, we&apos;re here to help.
               </p>
-              
+
               <Card>
                 <CardContent className="p-6">
                   <form onSubmit={handleSubmit} className="space-y-4">
@@ -172,7 +215,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                         />
                       </div>
                     </div>
-                    
+
                     <div>
                       <Label htmlFor="subject">Subject *</Label>
                       <Input
@@ -183,7 +226,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                         required
                       />
                     </div>
-                    
+
                     <div>
                       <Label htmlFor="message">Message *</Label>
                       <Textarea
@@ -195,7 +238,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                         required
                       />
                     </div>
-                    
+
                     <Button type="submit" className="w-full bg-green-600 hover:bg-green-700">
                       <Send className="w-4 h-4 mr-2" />
                       Send Message
@@ -204,9 +247,9 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                 </CardContent>
               </Card>
             </div>
-            
+
             <div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-6">Map & Location</h3>
+              <h3 className="text-2xl font-bold text-gray-900 mb-6">Map &amp; Location</h3>
               <div className="bg-gray-300 h-64 rounded-lg mb-6 flex items-center justify-center">
                 <div className="text-center text-gray-600">
                   <MapPin className="w-8 h-8 mx-auto mb-2" />
@@ -214,7 +257,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                   <p className="text-sm">Islamabad, Pakistan</p>
                 </div>
               </div>
-              
+
               <Card>
                 <CardContent className="p-6">
                   <h4 className="font-semibold text-gray-900 mb-4">Visit Our Office</h4>
@@ -246,10 +289,10 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
       <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">Frequently Asked Questions</h2>
-          
+
           <div className="space-y-6">
-            {faqs.map((faq, index) => (
-              <Card key={index}>
+            {faqs.map((faq) => (
+              <Card key={faq.question}>
                 <CardContent className="p-6">
                   <h3 className="text-lg font-semibold text-gray-900 mb-2">{faq.question}</h3>
                   <p className="text-gray-700">{faq.answer}</p>
@@ -257,9 +300,9 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
               </Card>
             ))}
           </div>
-          
+
           <div className="text-center mt-8">
-            <p className="text-gray-600 mb-4">Can't find what you're looking for?</p>
+            <p className="text-gray-600 mb-4">Can&apos;t find what you&apos;re looking for?</p>
             <Button variant="outline" className="border-green-600 text-green-600 hover:bg-green-50">
               View Complete FAQ
             </Button>
@@ -274,15 +317,13 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
           <p className="text-lg text-gray-700 mb-8">
             Stay updated with the latest news, participant stories, and program highlights on our social media channels.
           </p>
-          
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-            {socialLinks.map((social, index) => (
-              <Card key={index} className="hover:shadow-md transition-shadow cursor-pointer">
+
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+            {socialLinks.map((social) => (
+              <Card key={social.name} className="hover:shadow-md transition-shadow cursor-pointer">
                 <CardContent className="p-4 text-center">
                   <div className="w-8 h-8 bg-green-100 rounded-full mx-auto mb-2 flex items-center justify-center">
-                    <span className="text-green-600 font-bold text-sm">
-                      {social.name[0]}
-                    </span>
+                    <span className="text-green-600 font-bold text-sm">{social.name[0]}</span>
                   </div>
                   <h4 className="font-medium text-gray-900 text-sm">{social.name}</h4>
                   <p className="text-xs text-gray-600">{social.handle}</p>
@@ -299,7 +340,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
           <div className="flex justify-center mb-4">
             <Phone className="w-12 h-12 text-red-600" />
           </div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">Emergency & Safeguarding</h2>
+          <h2 className="text-2xl font-bold text-gray-900 mb-4">Emergency &amp; Safeguarding</h2>
           <p className="text-lg text-gray-700 mb-6">
             For urgent safeguarding concerns or emergencies related to participant safety
           </p>
